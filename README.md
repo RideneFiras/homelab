@@ -69,6 +69,14 @@ flowchart LR
 5. **[Remote access](docs/05-remote-access.md)**: Tailscale now, Cloudflare Tunnel on my own domain later.
 6. **[Build log](docs/journal.md)**: what happened, in order, including what went wrong.
 
+## Next experiment: a VPN that's hard to block
+
+A small private VPN on the same laptop, for a friend who lives somewhere apps like
+Instagram are blocked and commercial VPNs keep getting blocked too. It uses
+protocols built to not look like a VPN (AmneziaWG, with VLESS + Reality as a
+backup), one key per person, and a bandwidth cap so it never slows the home
+internet. Plan, requirements and progress: **[`vpn/`](vpn/)**.
+
 All the scripts are in [`scripts/`](scripts/) and [`n8n/`](n8n/). They are
 sanitized: usernames, keys and addresses are parameters, not hard-coded.
 
@@ -106,6 +114,8 @@ What I did: held the laptop, pressed keys, took photos, made the decisions.
 - [x] Docker + n8n
 - [ ] Tailscale login + `tailscale serve` for n8n over HTTPS
 - [ ] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
+- [ ] Hard-to-block VPN for a friend ([`vpn/`](vpn/))
+- [ ] Email on the domain via Cloudflare Email Routing + Gmail
 - [ ] Automatic backups of the n8n data volume
 - [ ] Uptime Kuma (monitoring) and maybe a file sync service
 - [ ] Health dashboard: CPU temperature, disk health, battery
