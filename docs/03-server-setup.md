@@ -70,3 +70,13 @@ RestartSec=10
 ```
 
 Result: a full reboot → n8n reachable on its public URL again in about 3 minutes, untouched.
+
+## When nobody is home: what recovers by itself
+
+| Failure | What handles it |
+|---|---|
+| Ethernet link drops (lid, cable glitch) | **net-watchdog**: pings the router every minute, resets the port if it stops answering |
+| Whole system freezes | **Hardware watchdog**: the chipset's `iTCO_wdt` timer reboots the machine if systemd stops petting it for 30 s (`RuntimeWatchdogSec=30s` in `/etc/systemd/system.conf.d/watchdog.conf`; `RebootWatchdogSec=10min` forces a reboot that hangs) |
+| Reboot / power blip | Boot order fixed, every service starts by itself, tunnel waits for the network |
+| Short power cut | The laptop battery is a built-in UPS |
+| Internet down at the ISP, long power cut, router frozen | Nothing on the server can fix these, but **[`monitor/`](../monitor/)** emails me when the server stops answering and again when it's back |

@@ -1,0 +1,26 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.11.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: homelab.your-tailnet.ts.net
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - ./config:/app/config
+    mem_limit: 256m
+    networks: [default, n8n]
+  dockerproxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:v0.4.1
+    restart: unless-stopped
+    environment:            # read-only: container list and stats, nothing else
+      CONTAINERS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    mem_limit: 64m
+networks:
+  n8n:
+    external: true
+    name: n8n_default   # the n8n compose project network

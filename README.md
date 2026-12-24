@@ -59,6 +59,9 @@ flowchart LR
 | **n8n** | Self-hosted workflow automation (my main reason for the server). |
 | **Cloudflare Tunnel** | n8n at a public HTTPS address on my domain, no router ports opened. |
 | **Tailscale** | Private admin access from anywhere (SSH). |
+| **Watchdogs** | Network watchdog (resets the Ethernet) + hardware watchdog (reboots on a freeze). |
+| **Uptime alerts + status page** | A Cloudflare Worker checks the server every 5 min, emails my phone if it's down, and serves a public status page with 90 days of history. See [`monitor/`](monitor/). |
+| **Dashboard** | [Homepage](homepage/), private over Tailscale: server stats, containers, status, GitHub. |
 | **ufw + fail2ban** | Default-deny firewall; SSH only from the LAN or Tailscale. |
 | **unattended-upgrades** | Security updates install themselves. |
 
@@ -114,13 +117,17 @@ What I did: held the laptop, pressed keys, took photos, made the decisions.
 
 - [x] Debian 13, hardened, always on
 - [x] Docker + n8n
-- [ ] Tailscale login + `tailscale serve` for n8n over HTTPS
+- [x] Tailscale: private SSH from anywhere
 - [x] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
 - [ ] Hard-to-block VPN for a friend ([`vpn/`](vpn/))
-- [ ] Email on the domain via Cloudflare Email Routing + Gmail
+- [x] Email on the domain via Cloudflare Email Routing + Gmail
 - [ ] Automatic backups of the n8n data volume
-- [ ] Uptime Kuma (monitoring) and maybe a file sync service
-- [ ] Health dashboard: CPU temperature, disk health, battery
+- [x] Self-healing network + hardware watchdog
+- [x] Down/up email alerts from outside the house ([`monitor/`](monitor/))
+- [ ] Maybe a file sync service
+- [x] Private dashboard: CPU, RAM, temperature, containers ([`homepage/`](homepage/))
+- [x] Public status page with 90 days of history
+- [x] Pin image versions (n8n, Homepage)
 
 ## License
 

@@ -3,18 +3,26 @@
 The server sits behind a home router with no public IP of its own, and the
 plan is to move it between homes. So: nothing that depends on router settings.
 
+## Two tools, two jobs
+
+| | Cloudflare Tunnel | Tailscale |
+|---|---|---|
+| Who can reach it | **Anyone** on the internet | **Only my devices** (logged into my Tailscale account) |
+| Used for | n8n's public URL, webhooks from other services | SSH and admin from anywhere; private dashboards that should never be public |
+| Address | `https://n8n.firasridene.tech` | `homelab` / `100.x.y.z`, a fixed address that follows the server between homes |
+| Ports opened on the router | none | none |
+
 ## Tailscale (private access: me and my devices)
 
 ```bash
 sudo tailscale up --hostname=homelab      # prints a login link, open it once
-sudo tailscale serve --bg 5678            # n8n at https://homelab.<tailnet>.ts.net
 ```
 
 Install the Tailscale app on the phone and laptops with the same account and
-the server is reachable from anywhere, with HTTPS, with zero open ports.
-ufw allows everything arriving on `tailscale0`.
+the server is reachable from anywhere by name (`homelab`), with zero open ports.
+ufw allows everything arriving on `tailscale0`, while SSH from the internet stays closed.
 
-## Cloudflare Tunnel (public: webhooks from other services) · planned
+## Cloudflare Tunnel (public: webhooks from other services)
 
 For things that must be reachable by *anyone* (e.g. a webhook from another
 service into n8n), a Cloudflare Tunnel publishes `n8n.firasridene.tech` without

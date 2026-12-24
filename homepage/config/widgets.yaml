@@ -1,0 +1,17 @@
+- resources:
+    label: Server
+    cpu: true
+    memory: true
+    disk: /
+    cputemp: true
+    uptime: true
+    units: metric
+- openmeteo:
+    label: Weather
+    latitude: 0.0   # your city
+    longitude: 0.0
+    units: metric
+    cache: 15
+- datetime:
+    text_size: md
+    format: {dateStyle: medium, timeStyle: short, hour12: false}

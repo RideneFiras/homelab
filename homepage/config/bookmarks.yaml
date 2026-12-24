@@ -1,0 +1,13 @@
+- Links:
+    - Portfolio:
+        - href: https://firasridene.tech
+          icon: si-githubpages
+    - GitHub:
+        - href: https://github.com/RideneFiras
+          icon: github.png
+    - Cloudflare:
+        - href: https://dash.cloudflare.com
+          icon: cloudflare.png
+    - Tailscale:
+        - href: https://login.tailscale.com/admin/machines
+          icon: tailscale.png

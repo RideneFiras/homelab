@@ -4,7 +4,7 @@
 # It is exposed only through a Cloudflare Tunnel (see cloudflared/config.yml).
 services:
   n8n:
-    image: docker.n8n.io/n8nio/n8n:latest
+    image: docker.n8n.io/n8nio/n8n:3.7.6   # pinned: upgrade on purpose, not by surprise
     restart: unless-stopped
     ports:
       - "127.0.0.1:5678:5678"
