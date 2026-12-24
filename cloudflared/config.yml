@@ -1,0 +1,13 @@
+# /etc/cloudflared/config.yml on the server.
+# Created with:
+#   cloudflared tunnel login                  # opens a link, pick the domain
+#   cloudflared tunnel create homelab
+#   cloudflared tunnel route dns homelab n8n.example.com
+#   sudo cloudflared service install
+# The credentials JSON is a secret: never commit it.
+tunnel: <TUNNEL-ID>
+credentials-file: /etc/cloudflared/<TUNNEL-ID>.json
+ingress:
+  - hostname: n8n.example.com
+    service: http://127.0.0.1:5678
+  - service: http_status:404

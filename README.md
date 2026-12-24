@@ -47,7 +47,8 @@ flowchart LR
     end
     phone["📱 iPhone"] -- tailnet --> ts
     pc["💻 Laptops"] -- tailnet --> ts
-    ts -- "tailscale serve (HTTPS)" --> n8n
+    cf["☁️ Cloudflare\nn8n.firasridene.tech"] -- "tunnel (outbound only)" --> n8n
+    web["🌐 Anyone, webhooks"] --> cf
     router["Home router"] -- Ethernet --- laptop
 ```
 
@@ -56,7 +57,8 @@ flowchart LR
 | **Debian 13**, no desktop | Smallest, most boring and stable base. Idles at ~150 MB RAM. |
 | **Docker + Compose** | Every service lives in its own container; easy to add or remove. |
 | **n8n** | Self-hosted workflow automation (my main reason for the server). |
-| **Tailscale** | Reach the server from anywhere without opening router ports. |
+| **Cloudflare Tunnel** | n8n at a public HTTPS address on my domain, no router ports opened. |
+| **Tailscale** | Private admin access from anywhere (SSH). |
 | **ufw + fail2ban** | Default-deny firewall; SSH only from the LAN or Tailscale. |
 | **unattended-upgrades** | Security updates install themselves. |
 
@@ -113,7 +115,7 @@ What I did: held the laptop, pressed keys, took photos, made the decisions.
 - [x] Debian 13, hardened, always on
 - [x] Docker + n8n
 - [ ] Tailscale login + `tailscale serve` for n8n over HTTPS
-- [ ] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
+- [x] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
 - [ ] Hard-to-block VPN for a friend ([`vpn/`](vpn/))
 - [ ] Email on the domain via Cloudflare Email Routing + Gmail
 - [ ] Automatic backups of the n8n data volume
