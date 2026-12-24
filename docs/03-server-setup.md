@@ -33,3 +33,40 @@ Lenovo Ideapad Flex 14 · Intel Core i3-4010U · 3.7 GiB RAM · 465.8 GB SSHD ·
 Debian GNU/Linux 13 (trixie) · kernel 6.12
 RAM used with n8n running: ~1.0 GiB
 ```
+
+## Lessons from the first night
+
+**Closing the lid killed the Ethernet.** The lid switch was ignored and sleep was
+masked, so the laptop stayed on. But the log showed:
+
+```
+19:40:01 systemd-logind: Lid closed.
+19:40:03 r8169 enp1s0: Link is Down
+19:54:30 systemd-logind: Lid opened.      (link never came back)
+```
+
+The Realtek r8169 chip dropped the link and never recovered. Two fixes:
+
+- `pcie_aspm=off` on the kernel command line: no PCIe power saving for the NIC.
+- A **network watchdog** (systemd timer, every minute): if the router doesn't
+  answer pings, bounce `enp1s0` and restart networking.
+  See [`scripts/net-watchdog.sh`](../scripts/net-watchdog.sh).
+
+**After a reboot it tried to boot from the network.** The 2014 firmware didn't keep
+the Debian UEFI entry first. Fixed with `grub-install --force-extra-removable`
+(a copy at `EFI/BOOT/BOOTX64.EFI`, the path firmware falls back to) and
+`efibootmgr -o` to put `debian` first.
+
+**The tunnel started before the network.** At boot, `cloudflared` ran before DHCP
+finished, failed its DNS check and hung. A systemd drop-in now waits for DNS and
+retries forever:
+
+```ini
+[Service]
+TimeoutStartSec=180
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do getent hosts api.cloudflare.com >/dev/null && exit 0; sleep 2; done; exit 0'
+Restart=always
+RestartSec=10
+```
+
+Result: a full reboot → n8n reachable on its public URL again in about 3 minutes, untouched.
