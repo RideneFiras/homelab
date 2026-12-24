@@ -1,0 +1,21 @@
+# n8n, self-hosted. Lives in /opt/n8n on the server.
+#   cd /opt/n8n && docker compose up -d
+# Bound to 127.0.0.1 on purpose: nothing on the network can reach it directly.
+# It is exposed only through Tailscale (`tailscale serve`) or a Cloudflare Tunnel.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Africa/Tunis
+      - TZ=Africa/Tunis
+      - N8N_SECURE_COOKIE=false      # set to true once it is served over HTTPS
+      - N8N_RUNNERS_ENABLED=true
+      - N8N_DIAGNOSTICS_ENABLED=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data:
