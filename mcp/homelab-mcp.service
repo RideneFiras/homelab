@@ -1,0 +1,18 @@
+# /etc/systemd/system/homelab-mcp.service  (replace YOURUSER)
+[Unit]
+Description=homelab MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=YOURUSER
+EnvironmentFile=/etc/homelab-mcp.env
+StateDirectory=homelab-mcp
+ExecStart=/opt/homelab-mcp/venv/bin/python /opt/homelab-mcp/server.py
+Restart=on-failure
+RestartSec=5
+# A runaway command must not starve n8n
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target
