@@ -19,7 +19,7 @@ Claude wrote the USB stick from Windows, walked me through the installer screen 
 screen (from photos of the screen), then took over over SSH and configured
 everything else. This repo documents what we did, including the mistakes.
 
-<p align="center"><img src="docs/img/ingredients.png" alt="The ingredients: an old Lenovo laptop, a fiber router, a power strip and a charger" width="520"></p>
+<p align="center"><img src="docs/img/ingredients.png" alt="The ingredients: an old Lenovo laptop, a fiber router, a power strip, a charger and an Ethernet cable" width="520"></p>
 
 ---
 
