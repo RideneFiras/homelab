@@ -39,12 +39,16 @@ With Debian and n8n running it uses **~1 GB of RAM**, so there is room for more.
 
 ## What runs on it
 
+<p align="center"><img src="docs/img/overview.png" alt="Old laptop, home server: anyone reaches my automations through Cloudflare, I SSH and open the dashboard from my own computer through Tailscale, and the VPN is the only open door." width="560"></p>
+
+The same thing, in more detail:
+
 ![How the server is reached: the public through Cloudflare, my devices through Tailscale, the VPN through the one open port](docs/img/architecture.svg)
 
 Three ways in, and only one of them is an open door on the router:
 
 - **The public** reaches n8n through Cloudflare. The laptop opens that tunnel itself, from the inside, so no port is open for it.
-- **My own devices** reach the dashboard and admin pages through Tailscale, a private network only my devices are in. These pages aren't on the internet at all.
+- **My own computer** is where I manage it: SSH and the dashboard, both through Tailscale, a private network only my devices are in. These pages aren't on the internet at all.
 - **The VPN** is the one open port. It's encrypted, and it only lets in devices that have one of the keys I created.
 
 | Piece | Why |
