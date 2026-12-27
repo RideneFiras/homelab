@@ -1,0 +1,25 @@
+# AmneziaWG VPN through wg-easy. Needs the amneziawg kernel module on the host.
+# The admin page only listens on the server itself; reach it through Tailscale Serve.
+services:
+  wg-easy:
+    image: ghcr.io/wg-easy/wg-easy:15.5.0
+    restart: unless-stopped
+    environment:
+      EXPERIMENTAL_AWG: "true"      # AmneziaWG: WireGuard with its traffic fingerprint scrambled
+      OVERRIDE_AUTO_AWG: awg        # fail loudly instead of silently falling back to plain WireGuard
+      PORT: "51821"
+      INSECURE: "true"              # plain http, but only on 127.0.0.1 behind Tailscale Serve
+      DISABLE_IPV6: "true"
+      INIT_ENABLED: "true"
+      INIT_DNS: "1.1.1.1,1.0.0.1"
+    volumes:
+      - ./data:/etc/wireguard       # keys live here: never commit this folder
+      - /lib/modules:/lib/modules:ro
+    ports:
+      - "443:51820/udp"             # the one port forwarded on the router
+      - "127.0.0.1:51821:51821/tcp" # admin page, local only
+    cap_add: [NET_ADMIN, SYS_MODULE]
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.src_valid_mark: 1
+    mem_limit: 256m

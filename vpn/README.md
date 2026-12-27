@@ -1,7 +1,6 @@
 # vpn: a private, hard-to-block VPN on the homelab
 
-**Status: planned.** Nothing here is deployed yet. This folder will hold the
-configs as they get built.
+**Status: running.** AmneziaWG through [wg-easy](https://github.com/wg-easy/wg-easy), on UDP 443. The setup is in [`compose.yml`](compose.yml).
 
 ## The idea
 
@@ -23,7 +22,7 @@ flowchart LR
     lab --> web["🌐 Internet<br/>(sees the homelab's IP)"]
 ```
 
-## The stack (planned)
+## The stack
 
 | Piece | What it does | Why this one |
 |---|---|---|
@@ -34,11 +33,11 @@ flowchart LR
 
 ## Requirements
 
-- [ ] **A real public IP at the server's home.** If the ISP uses CGNAT (one public IP
+- [x] **A real public IP at the server's home.** If the ISP uses CGNAT (one public IP
       shared by many customers), inbound connections can't reach the server and a
       cheap VPS is the fallback. Check: the router's WAN IP must equal the IP
       that websites like `ifconfig.me` report.
-- [ ] **One forwarded port** on the router → the homelab (UDP for AmneziaWG, TCP 443 for VLESS).
+- [x] **One forwarded port** on the router → the homelab (UDP for AmneziaWG, TCP 443 for VLESS).
 - [ ] **A stable address**: DDNS or a DNS record on the domain, updated when the home IP changes.
 - [ ] **Enough upload**: the friend's speed is capped by the home's upload. ~10 Mbit/s is fine for social media, ~4 Mbit/s gets slow on video.
 
@@ -52,9 +51,9 @@ flowchart LR
 
 ## Steps
 
-- [ ] Check public IP vs CGNAT at the server's home
-- [ ] Forward the port, set up DDNS
-- [ ] AmneziaWG in Docker, one test client
+- [x] Check public IP vs CGNAT at the server's home
+- [x] Forward the port (DNS record done, automatic updates still to do)
+- [x] AmneziaWG in Docker, first clients connected
 - [ ] Bandwidth cap
 - [ ] VLESS + Reality as a backup
 - [ ] Write up what worked and what got blocked

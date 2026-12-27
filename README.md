@@ -19,6 +19,8 @@ Claude wrote the USB stick from Windows, walked me through the installer screen 
 screen (from photos of the screen), then took over over SSH and configured
 everything else. This repo documents what we did, including the mistakes.
 
+<p align="center"><img src="docs/img/ingredients.png" alt="The ingredients: an old Lenovo laptop, a fiber router, a power strip and a charger" width="520"></p>
+
 ---
 
 ## The hardware
@@ -37,20 +39,13 @@ With Debian and n8n running it uses **~1 GB of RAM**, so there is room for more.
 
 ## What runs on it
 
-```mermaid
-flowchart LR
-    subgraph laptop["IdeaPad Flex 14 · Debian 13 (no desktop)"]
-        direction TB
-        n8n["n8n<br/>(Docker, 127.0.0.1:5678)"]
-        ts["Tailscale"]
-        fw["ufw + fail2ban"]
-    end
-    phone["📱 iPhone"] -- tailnet --> ts
-    pc["💻 Laptops"] -- tailnet --> ts
-    cf["☁️ Cloudflare\nn8n.firasridene.tech"] -- "tunnel (outbound only)" --> n8n
-    web["🌐 Anyone, webhooks"] --> cf
-    router["Home router"] -- Ethernet --- laptop
-```
+![How the server is reached: the public through Cloudflare, my devices through Tailscale, the VPN through the one open port](docs/img/architecture.svg)
+
+Three ways in, and only one of them is an open door on the router:
+
+- **The public** reaches n8n through Cloudflare. The laptop opens that tunnel itself, from the inside, so no port is open for it.
+- **My own devices** reach the dashboard and admin pages through Tailscale, a private network only my devices are in. These pages aren't on the internet at all.
+- **The VPN** is the one open port. It's encrypted, and it only lets in devices that have one of the keys I created.
 
 | Piece | Why |
 |---|---|
@@ -62,8 +57,18 @@ flowchart LR
 | **Watchdogs** | Network watchdog (resets the Ethernet) + hardware watchdog (reboots on a freeze). |
 | **Uptime alerts + status page** | A Cloudflare Worker checks the server every 5 min, emails my phone if it's down, and serves a public status page with 90 days of history. See [`monitor/`](monitor/). |
 | **Dashboard** | [Homepage](homepage/), private over Tailscale: server stats, containers, status, GitHub. |
+| **VPN** | [AmneziaWG](vpn/) (WireGuard with its traffic disguised), so I can get back into my home network from anywhere. One key per device. |
 | **ufw + fail2ban** | Default-deny firewall; SSH only from the LAN or Tailscale. |
 | **unattended-upgrades** | Security updates install themselves. |
+
+## Security, in short
+
+- **One open port** on the router, for the VPN. Everything else is reached through a tunnel the laptop opens itself, or through Tailscale.
+- **Admin pages only listen on the laptop itself** (`127.0.0.1`), so they can't be reached from the network directly.
+- **SSH: keys only.** Password login and root login are off, SSH is only allowed from home or Tailscale, and fail2ban blocks repeated attempts.
+- **Firewall on by default**, security updates install themselves, and container versions are pinned so nothing changes by surprise.
+- **The dashboard reads Docker through a read-only proxy**, so even the dashboard can't start or stop containers.
+- **No secrets in this repo.** Keys, addresses and passwords live on the server, not here.
 
 ## How it was built
 
@@ -74,13 +79,9 @@ flowchart LR
 5. **[Remote access](docs/05-remote-access.md)**: Tailscale now, Cloudflare Tunnel on my own domain later.
 6. **[Build log](docs/journal.md)**: what happened, in order, including what went wrong.
 
-## Next experiment: a VPN that's hard to block
+## The VPN
 
-A small private VPN on the same laptop, for a friend who lives somewhere apps like
-Instagram are blocked and commercial VPNs keep getting blocked too. It uses
-protocols built to not look like a VPN (AmneziaWG, with VLESS + Reality as a
-backup), one key per person, and a bandwidth cap so it never slows the home
-internet. Plan, requirements and progress: **[`vpn/`](vpn/)**.
+A private VPN on the same laptop, so I can get back into my home network from my phone or laptop wherever I am. It uses AmneziaWG: WireGuard with its traffic disguised, so it's harder for networks to detect and block. One key per device, and a key can be switched off at any time. Details: **[`vpn/`](vpn/)**.
 
 All the scripts are in [`scripts/`](scripts/) and [`n8n/`](n8n/). They are
 sanitized: usernames, keys and addresses are parameters, not hard-coded.
@@ -97,6 +98,8 @@ sanitized: usernames, keys and addresses are parameters, not hard-coded.
 | Uptime | My house's power and internet | 99.9% |
 | Public IP | ❌ (needs a tunnel) | ✅ |
 | Fun | ✅✅ | meh |
+
+Could I have paid €5 a month and skipped all of this? Yes, and it would probably be more reliable. But I wouldn't have learned half of it.
 
 For anything critical, a VPS wins. For learning and personal automations, the laptop is great.
 
@@ -119,11 +122,15 @@ What I did: held the laptop, pressed keys, took photos, made the decisions.
 - [x] Docker + n8n
 - [x] Tailscale: private SSH from anywhere
 - [x] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
-- [ ] Hard-to-block VPN for a friend ([`vpn/`](vpn/))
+- [x] VPN back into my home network ([`vpn/`](vpn/))
 - [x] Email on the domain via Cloudflare Email Routing + Gmail
 - [ ] Automatic backups of the n8n data volume
 - [x] Self-healing network + hardware watchdog
 - [x] Down/up email alerts from outside the house ([`monitor/`](monitor/))
+- [ ] Update the VPN address automatically when the home IP changes
+- [ ] AI steps in my n8n workflows (cheap models through OpenRouter)
+- [ ] A League of Legends stats card on the dashboard (Riot API)
+- [ ] Bandwidth cap per VPN user
 - [ ] Maybe a file sync service
 - [x] Private dashboard: CPU, RAM, temperature, containers ([`homepage/`](homepage/))
 - [x] Public status page with 90 days of history
