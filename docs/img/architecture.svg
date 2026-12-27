@@ -72,8 +72,8 @@
 
   <g font-size="12" opacity=".85">
     <text x="250" y="84" text-anchor="middle">visits</text>
-    <text x="606" y="96" text-anchor="middle">tunnel the laptop</text>
-    <text x="606" y="112" text-anchor="middle">opens itself</text>
+    <text x="606" y="74" text-anchor="middle">tunnel the laptop</text>
+    <text x="606" y="90" text-anchor="middle">opens itself</text>
     <text x="245" y="272" text-anchor="middle">encrypted</text>
     <text x="612" y="272" text-anchor="middle">only my devices</text>
     <text x="378" y="442" text-anchor="middle" fill="#e8590c">encrypted VPN, disguised as web traffic</text>
