@@ -1,10 +1,16 @@
+![Old laptop, home server: running my automations 24/7](docs/img/banner.png)
+
 # homelab: a 2013 laptop turned into a home server
 
-![Debian 13](https://img.shields.io/badge/Debian-13_trixie-A81D33?logo=debian&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-29-2496ED?logo=docker&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-self--hosted-EA4B71?logo=n8n&logoColor=white)
-![Tailscale](https://img.shields.io/badge/Tailscale-private_access-242424?logo=tailscale&logoColor=white)
-![Built with Claude Code](https://img.shields.io/badge/built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)
+![Debian 13](https://img.shields.io/badge/Debian_13-A81D33?style=flat-square&logo=debian&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![NocoDB](https://img.shields.io/badge/NocoDB-4351E8?style=flat-square)
+![Cloudflare Tunnel](https://img.shields.io/badge/Cloudflare_Tunnel-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)
+![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=flat-square&logo=tailscale&logoColor=white)
+![AmneziaWG](https://img.shields.io/badge/AmneziaWG-2B2F77?style=flat-square)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=claude&logoColor=white)
 
 I could have rented a €5 VPS and been done in ten minutes. Instead I took an old
 **Lenovo IdeaPad Flex 14** that was gathering dust as an Android TV box, wiped it,
@@ -20,6 +26,8 @@ screen (from photos of the screen), then took over over SSH and configured
 everything else. This repo documents what we did, including the mistakes.
 
 <p align="center"><img src="docs/img/ingredients.png" alt="The ingredients: an old Lenovo laptop, a fiber router, a power strip, a charger and an Ethernet cable" width="520"></p>
+
+> **What runs on it every day:** [job-hunt](https://github.com/RideneFiras/job-hunt), my job search as an automation system.
 
 ---
 
@@ -56,6 +64,7 @@ Three ways in, and only one of them is an open door on the router:
 | **Debian 13**, no desktop | Smallest, most boring and stable base. Idles at ~150 MB RAM. |
 | **Docker + Compose** | Every service lives in its own container; easy to add or remove. |
 | **n8n** | Self-hosted workflow automation (my main reason for the server). |
+| **NocoDB** | Self-hosted Airtable alternative, the database for my automations. Private, over Tailscale only. |
 | **Cloudflare Tunnel** | n8n at a public HTTPS address on my domain, no router ports opened. |
 | **Tailscale** | Private admin access from anywhere (SSH). |
 | **Watchdogs** | Network watchdog (resets the Ethernet) + hardware watchdog (reboots on a freeze). |
@@ -128,7 +137,7 @@ What I did: held the laptop, pressed keys, took photos, made the decisions.
 - [x] Move `firasridene.tech` DNS to Cloudflare → `n8n.firasridene.tech` via Cloudflare Tunnel
 - [x] VPN back into my home network ([`vpn/`](vpn/))
 - [x] Email on the domain via Cloudflare Email Routing + Gmail
-- [ ] Automatic backups of the n8n data volume
+- [x] Automatic nightly backups of n8n and the databases
 - [x] Self-healing network + hardware watchdog
 - [x] Down/up email alerts from outside the house ([`monitor/`](monitor/))
 - [ ] Update the VPN address automatically when the home IP changes
